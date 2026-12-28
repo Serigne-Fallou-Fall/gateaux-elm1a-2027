@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#17112b">
+<title>Une surprise pour ELM 1A — CEDT G15</title>
+<style>
+:root{--gold:#f6cf78;--cream:#fff8e9;--pink:#ff8fa3}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,serif;background:radial-gradient(ellipse at 50% 15%,#8053a055,transparent 45%),linear-gradient(145deg,#100d20,#211630 55%,#111323);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.2;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:42px 42px}
+main{width:min(900px,100%);min-height:100vh;margin:auto;padding:35px 20px 55px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;position:relative}
+.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.22em;font:600 .72rem Arial;animation:fade 1s both}
+h1{font-size:clamp(2.5rem,9vw,5.4rem);line-height:.98;font-weight:500;margin:16px 0 10px;animation:rise 1s .15s both}
+h1 span{color:var(--gold);font-style:italic}
+.intro{max-width:560px;color:#e5d9e9;font:1rem/1.7 Arial;margin:12px auto 20px;animation:rise 1s .3s both}
+.scene{height:285px;width:min(420px,95vw);display:grid;place-items:center;position:relative;animation:rise 1s .4s both}
+.glow{position:absolute;width:260px;height:170px;border-radius:50%;background:#ffbe6e2b;filter:blur(38px);animation:pulse 3s infinite}
+.cake{position:relative;width:260px;height:190px;margin-top:75px;filter:drop-shadow(0 18px 18px #0006)}
+.plate{position:absolute;bottom:0;left:-22px;width:304px;height:23px;border-radius:50%;background:linear-gradient(#fff4dc,#c8a878)}
+.tier{position:absolute;bottom:18px;width:260px;height:78px;border-radius:16px 16px 25px 25px;background:linear-gradient(100deg,#b64d66,#f5a1a5 48%,#a93e5d);box-shadow:inset 0 -12px #5d1e3a2e}
+.icing{position:absolute;top:-13px;width:100%;height:29px;border-radius:50%;background:linear-gradient(90deg,#fff0dc,#ffe0d0,#fff4df)}
+.drip{position:absolute;top:5px;z-index:2;width:16px;height:29px;border-radius:0 0 12px 12px;background:#fff0dc}
+.d1{left:35px;height:38px}.d2{left:91px;height:26px}.d3{left:173px;height:37px}.d4{left:220px;height:24px}
+.berry{position:absolute;z-index:3;top:-17px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffb0a4,#c72d57 70%)}
+.b1{left:60px;top:-8px}.b2{left:119px;top:-18px}.b3{left:181px;top:-8px}
+.candle{position:absolute;z-index:4;bottom:99px;width:9px;height:48px;border-radius:4px;background:repeating-linear-gradient(135deg,#fff4d8 0 6px,#d8899a 6px 12px)}
+.c1{left:73px}.c2{left:126px;height:58px;bottom:108px}.c3{left:179px}
+.flame{position:absolute;width:13px;height:20px;left:-2px;top:-19px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:radial-gradient(circle at 65% 65%,#fff8b5 0 18%,#ffbd45 45%,#ff713e 75%);box-shadow:0 0 18px 7px #ffad4166;animation:flicker .7s infinite alternate}
+button{border:1px solid #f6cf78bb;color:#24182b;background:linear-gradient(135deg,#ffe6a8,#e9b85f);border-radius:999px;padding:15px 27px;font:700 .95rem Arial;cursor:pointer;box-shadow:0 8px 28px #e6ae5a38;transition:.2s;animation:rise 1s .6s both}
+button:hover{transform:translateY(-3px)}button:focus-visible{outline:3px solid white;outline-offset:4px}
+.hint{margin:13px 0 0;color:#c7b8ce;font: .78rem Arial}
+.message{display:none;width:min(700px,100%);margin:30px auto 0;padding:clamp(22px,5vw,38px);border:1px solid #f6cf786b;border-radius:24px;background:linear-gradient(145deg,#ffffff1a,#ffffff09);box-shadow:0 20px 70px #0004,inset 0 1px #ffffff1f;backdrop-filter:blur(10px)}
+.message.show{display:block;animation:messageIn .9s both}
+.small-title{color:var(--gold);font:700 .72rem Arial;text-transform:uppercase;letter-spacing:.2em}
+h2{font-size:clamp(1.8rem,5vw,2.8rem);font-weight:500;margin:12px 0 18px}
+.message p{color:#f4eaf2;font:1rem/1.8 Arial;margin:12px 0}
+.signature{color:var(--gold)!important;font-weight:700!important}
+footer{margin-top:38px;color:#a99bb4;font: .72rem Arial;letter-spacing:.08em}
+.confetti{position:fixed;top:-15px;width:8px;height:13px;z-index:10;pointer-events:none;animation:fall linear forwards}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes pulse{0%,100%{transform:scale(.9);opacity:.6}50%{transform:scale(1.15);opacity:1}}
+@keyframes flicker{from{transform:rotate(-48deg) scale(.9)}to{transform:rotate(-40deg) scale(1.08)}}
+@keyframes messageIn{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes fall{to{transform:translate3d(var(--drift),110vh,0) rotate(760deg);opacity:.9}}
+@media(max-width:420px){main{padding-inline:16px}.scene{transform:scale(.88);margin-block:-8px}.intro{font-size:.93rem}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Une petite attention, beaucoup de convivialité</div>
+  <h1>Une surprise pour<br><span>ELM 1A !</span></h1>
+  <p class="intro">Chers camarades, prenez un instant… une petite surprise vous attend. ✨</p>
+  <div class="scene" role="img" aria-label="Un gâteau décoré avec trois bougies allumées">
+    <div class="glow"></div><div class="cake">
+      <div class="candle c1"><i class="flame"></i></div><div class="candle c2"><i class="flame"></i></div><div class="candle c3"><i class="flame"></i></div>
+      <div class="tier"><i class="icing"></i><i class="drip d1"></i><i class="drip d2"></i><i class="drip d3"></i><i class="drip d4"></i><i class="berry b1"></i><i class="berry b2"></i><i class="berry b3"></i></div>
+      <div class="plate"></div>
+    </div>
+  </div>
+  <button id="revealBtn" type="button">🎁 Découvrir la surprise</button>
+  <p class="hint" id="hint">Appuyez pour découvrir votre message.</p>
+  <section class="message" id="message" aria-live="polite">
+    <div class="small-title">Avec toute ma sympathie</div>
+    <h2>🎂 Votre gâteau est là !</h2>
+    <p>Je vous présente votre gâteau, chers camarades étudiants de la promotion <strong>ELM 1A – 2026 du CEDT G15</strong> !</p>
+    <p>C'est avec grand plaisir que je partage ce petit moment de convivialité avec vous. Je vous adresse également mes meilleurs vœux de bonheur, de santé, de réussite et de succès dans tous vos projets.</p>
+    <p>J'en profite pour vous souhaiter une <strong>excellente et heureuse année 2027</strong> ! Que cette nouvelle année soit riche en belles opportunités, en réussites académiques et en accomplissements pour chacun d'entre nous.</p>
+    <p class="signature">Bonne dégustation et excellente année à toute la promotion ! 🎉❤️</p>
+  </section>
+  <footer>ELM 1A · CEDT G15 · 2026 — 2027</footer>
+</main>
+<script>
+const button=document.getElementById('revealBtn');
+const message=document.getElementById('message');
+const hint=document.getElementById('hint');
+function celebrate(){
+  const colors=['#f6cf78','#ff8fa3','#fff1cf','#b8a4ff','#9ee6cf'];
+  for(let i=0;i<95;i++){
+    const p=document.createElement('span');p.className='confetti';
+    p.style.left=Math.random()*100+'vw';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.borderRadius=Math.random()>.5?'50%':'2px';
+    p.style.setProperty('--drift',(Math.random()*220-110)+'px');
+    p.style.animationDuration=(2.5+Math.random()*3)+'s';
+    p.style.animationDelay=Math.random()*.7+'s';
+    document.body.appendChild(p);setTimeout(()=>p.remove(),6500);
+  }
+}
+button.addEventListener('click',()=>{
+  message.classList.add('show');button.textContent='🎉 Surprise dévoilée !';
+  button.disabled=true;button.style.opacity='.75';
+  hint.textContent='Un moment de partage pour toute la promotion ❤️';
+  celebrate();message.scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
